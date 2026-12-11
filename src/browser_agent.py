@@ -94,7 +94,7 @@ class BrowserAgent:
             raise ValueError('ANTHROPIC_API_KEY environment variable is required')
 
         self.client = AsyncAnthropic(api_key=api_key)
-        self.model = os.getenv('CLAUDE_MODEL', 'claude-fable-5-2')
+        self.model = os.getenv('CLAUDE_MODEL', 'claude-sonnet-5-5')
         self.run_dir = Path(run_dir)
         self.max_iterations = int(os.getenv('AGENT_MAX_ITERATIONS', '40'))
         self.max_tokens = int(os.getenv('AGENT_MAX_TOKENS', '2048'))
