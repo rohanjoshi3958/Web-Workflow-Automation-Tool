@@ -94,11 +94,10 @@ class BrowserAgent:
             raise ValueError('ANTHROPIC_API_KEY environment variable is required')
 
         self.client = AsyncAnthropic(api_key=api_key)
-        self.model = os.getenv('CLAUDE_MODEL', 'claude-sonnet-4-20250514')
+        self.model = os.getenv('CLAUDE_MODEL', 'claude-fable-5-2')
         self.run_dir = Path(run_dir)
         self.max_iterations = int(os.getenv('AGENT_MAX_ITERATIONS', '40'))
         self.max_tokens = int(os.getenv('AGENT_MAX_TOKENS', '2048'))
-        self.temperature = float(os.getenv('AGENT_TEMPERATURE', '0'))
         self.headless = os.getenv('HEADLESS', '').lower() in {'1', 'true', 'yes'}
         self.rate_limit_retries = int(os.getenv('RATE_LIMIT_RETRIES', '2'))
         self.manual_login_wait_seconds = int(os.getenv('MANUAL_LOGIN_WAIT_SECONDS', '180'))
@@ -193,8 +192,6 @@ class BrowserAgent:
             *self.mcp_args_prefix,
             '--output-dir',
             str(run_folder.resolve()),
-            '--output-mode',
-            'file',
         ]
         if self.headless:
             args.append('--headless')
@@ -261,7 +258,6 @@ class BrowserAgent:
                     runner = self.client.beta.messages.tool_runner(
                         model=self.model,
                         max_tokens=self.max_tokens,
-                        temperature=self.temperature,
                         max_iterations=self.max_iterations,
                         system=SYSTEM_PROMPT,
                         messages=[{'role': 'user', 'content': user_prompt}],

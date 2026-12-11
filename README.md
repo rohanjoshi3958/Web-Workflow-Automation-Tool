@@ -38,7 +38,7 @@ pip install -r requirements.txt
 ```bash
 ANTHROPIC_API_KEY=your_key_here
 # Optional
-# CLAUDE_MODEL=claude-sonnet-4-20250514
+# CLAUDE_MODEL=claude-fable-5-2
 # AGENT_MAX_ITERATIONS=40
 # HEADLESS=true
 ```
@@ -94,7 +94,7 @@ Each run creates a folder under `runs/run_<timestamp>/` with MCP logs and `summa
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `ANTHROPIC_API_KEY` | required | Anthropic API key |
-| `CLAUDE_MODEL` | `claude-sonnet-4-20250514` | Claude model |
+| `CLAUDE_MODEL` | `claude-fable-5-2` | Claude model |
 | `AGENT_MAX_ITERATIONS` | `40` | Max agent tool-use turns |
 | `HEADLESS` | `false` | Set to `true` for headless Chrome |
 | `MCP_COMMAND` | `npx` | Command to launch Playwright MCP |
